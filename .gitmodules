@@ -1,3 +1,8 @@
 [submodule "snapclient"]
 	path = snapclient
 	url = https://github.com/CarlosDerSeher/snapclient
+	branch = master
+[submodule "snapclient-develop"]
+	path = snapclient-develop
+	url = https://github.com/CarlosDerSeher/snapclient
+	branch = develop
