@@ -14,14 +14,38 @@ A synchronous multiroom audio streaming client for [Snapcast](https://github.com
 ## Project Structure
 
 ```text
-├── snapclient/          # Main ESP32 snapcast client firmware
+├── snapclient/          # Upstream firmware, master branch  -> stable channel
+├── snapclient-develop/  # Upstream firmware, develop branch -> beta channel
 ├── installer/           # Web-based firmware installer
-├── configs/             # Pre-built configurations for different boards
+├── configs/             # Pre-built configurations for different boards (shared by both channels)
 ├── configs-test/        # Test configurations
 ├── docs/                # Documentation and web installer interface
 │   └── artifacts/       # Pre-built firmware binaries and manifests
 └── build-local.sh       # Local build script
 ```
+
+### Firmware channels
+
+Every board is built twice, from two checkouts of the same upstream repository:
+
+| Channel | Submodule | Upstream branch | Manifest |
+|---|---|---|---|
+| Stable | `snapclient/` | `master` | `artifacts/manifest-<board>-latest.json` |
+| Beta | `snapclient-develop/` | `develop` | `artifacts/manifest-<board>-beta-latest.json` |
+
+Both channels share the same `configs/` sdkconfigs, so a board behaves the same way on
+either channel apart from the upstream code itself. The installer shows a Stable/Beta
+switch on each board card.
+
+To move a channel to newer upstream code, bump the submodule it tracks:
+
+```bash
+git submodule update --remote snapclient          # stable -> latest master
+git submodule update --remote snapclient-develop  # beta   -> latest develop
+```
+
+`docs/artifacts/revisions.json` records which upstream commit each channel was last
+built from.
 
 ## Supported Hardware
 
@@ -53,7 +77,8 @@ A synchronous multiroom audio streaming client for [Snapcast](https://github.com
 ### Option 1: Web Installer (Recommended)
 
 1. **Visit the Web Installer**: Open [esparagus-snapclient](https://sonocotta.github.io/esparagus-snapclient/) in a Chrome/Edge browser
-2. **Select Your Device**: Choose your board from the supported devices list
+2. **Select Your Device**: Choose your board from the supported devices list, then pick the
+   **Stable** (recommended) or **Beta** channel on the card
 3. **Connect**: Plug in your ESP32 device via USB
 4. **Install**: Click install and follow the prompts
 5. **Configure**: Set up WiFi via browser ([Wifi-Improv](https://github.com/improv-wifi))
@@ -97,8 +122,13 @@ A synchronous multiroom audio streaming client for [Snapcast](https://github.com
    ```bash
    git clone https://github.com/sonocotta/esparagus-snapclient.git
    cd esparagus-snapclient
+   git submodule sync --recursive
    git submodule update --init --recursive
    ```
+
+   The `sync` step matters on an existing clone: upstream moved the nested
+   `udp_logger` submodule to a different URL, and without it that submodule
+   stays on the old remote.
 
 2. **Build all configurations** (Docker):
 
@@ -109,12 +139,12 @@ A synchronous multiroom audio streaming client for [Snapcast](https://github.com
 3. **Build single configuration**:
 
    ```bash
-   # Using Docker
+   # Using Docker (stable; use ./snapclient-develop for the beta channel)
    docker run --rm -v ./snapclient:/project -v ./configs:/project/configs -w /project espressif/idf:v5.5.1 /bin/bash -c '. /opt/esp/idf/export.sh && cp configs/sdkconfig.your-device sdkconfig && idf.py build'
    
    # Or with local ESP-IDF
-   cd snapclient
-   cp configs/sdkconfig.your-device sdkconfig
+   cd snapclient            # or snapclient-develop for beta
+   cp ../configs/sdkconfig.your-device sdkconfig
    idf.py build flash monitor
    ```
 
