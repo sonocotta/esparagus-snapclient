@@ -1,0 +1,5 @@
+{
+  "built": "2026-12-10",
+  "stable": { "branch": "master", "revision": "a5b2f1ef7488c1e154aff695ba7e7cabecbef53b" },
+  "beta": { "branch": "develop", "revision": "a5b2f1ef7488c1e154aff695ba7e7cabecbef53b" }
+}
