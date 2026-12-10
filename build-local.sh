@@ -29,7 +29,7 @@ echo ""
 mkdir -p docs/artifacts/binaries
 
 # Run the build in Docker container
-echo "Starting Docker container with ESP-IDF v5.1.1..."
+echo "Starting Docker container with ESP-IDF v5.5.1..."
 echo ""
 
 docker run --rm \
@@ -37,7 +37,7 @@ docker run --rm \
     -v "$SCRIPT_DIR/configs:/project/configs" \
     -v "$SCRIPT_DIR/docs/artifacts:/project/artifacts" \
     -w /project \
-    espressif/idf:v5.1.1 \
+    espressif/idf:v5.5.1 \
     /bin/bash -c "
         set -e
         . /opt/esp/idf/export.sh
