@@ -87,7 +87,7 @@ A synchronous multiroom audio streaming client for [Snapcast](https://github.com
 
 #### Prerequisites
 
-- Docker (recommended) or ESP-IDF v5.1.5
+- Docker (recommended) or ESP-IDF v5.5.1
 - Git with submodules support
 
 #### Build Steps
@@ -110,7 +110,7 @@ A synchronous multiroom audio streaming client for [Snapcast](https://github.com
 
    ```bash
    # Using Docker
-   docker run --rm -v ./snapclient:/project -v ./configs:/project/configs -w /project espressif/idf:v5.1.1 /bin/bash -c '. /opt/esp/idf/export.sh && cp configs/sdkconfig.your-device sdkconfig && idf.py build'
+   docker run --rm -v ./snapclient:/project -v ./configs:/project/configs -w /project espressif/idf:v5.5.1 /bin/bash -c '. /opt/esp/idf/export.sh && cp configs/sdkconfig.your-device sdkconfig && idf.py build'
    
    # Or with local ESP-IDF
    cd snapclient
@@ -218,7 +218,7 @@ The devices can be integrated with Home Assistant / Music Assistant using:
 1. **WiFi Connection Problems**: Use Improv WiFi for easier setup
 2. **Audio Dropouts**: Check network stability and buffer settings
 3. **Sync Issues**: Ensure all devices have stable network connections
-4. **Build Errors**: Verify ESP-IDF version (v5.1.5) and submodules
+4. **Build Errors**: Verify ESP-IDF version (v5.5.1) and submodules
 
 ### Debug Features
 
