@@ -6,7 +6,7 @@ on:
     - 'features/**'
     paths-ignore:
     - 'installer/**'
-    - 'doc/**'
+    - 'docs/**'
     - '.github/**'
   workflow_dispatch:
     inputs:
