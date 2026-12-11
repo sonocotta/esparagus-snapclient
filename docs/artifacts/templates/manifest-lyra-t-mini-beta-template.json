@@ -11,19 +11,19 @@
             "parts": [
                 {
                     "path": "binaries/lyra-t-mini-snapclient-beta-latest-bootloader.bin",
-                    "offset": "0x1000"
+                    "offset": 4096
                 },
                 {
                     "path": "binaries/lyra-t-mini-snapclient-beta-latest-partition-table.bin",
-                    "offset": "0x8000"
+                    "offset": 32768
                 },
                 {
                     "path": "binaries/lyra-t-mini-snapclient-beta-latest-ota_data_initial.bin",
-                    "offset": "0x11000"
+                    "offset": 69632
                 },
                 {
                     "path": "binaries/lyra-t-mini-snapclient-beta-latest-snapclient.bin",
-                    "offset": "0x20000"
+                    "offset": 131072
                 }
             ]
         }

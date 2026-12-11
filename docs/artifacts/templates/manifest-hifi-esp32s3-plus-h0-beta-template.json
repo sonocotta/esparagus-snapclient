@@ -11,19 +11,19 @@
             "parts": [
                 {
                     "path": "binaries/hifi-esp32s3-plus-h0-snapclient-beta-latest-bootloader.bin",
-                    "offset": "0x0"
+                    "offset": 0
                 },
                 {
                     "path": "binaries/hifi-esp32s3-plus-h0-snapclient-beta-latest-partition-table.bin",
-                    "offset": "0x8000"
+                    "offset": 32768
                 },
                 {
                     "path": "binaries/hifi-esp32s3-plus-h0-snapclient-beta-latest-ota_data_initial.bin",
-                    "offset": "0x11000"
+                    "offset": 69632
                 },
                 {
                     "path": "binaries/hifi-esp32s3-plus-h0-snapclient-beta-latest-snapclient.bin",
-                    "offset": "0x20000"
+                    "offset": 131072
                 }
             ]
         }
