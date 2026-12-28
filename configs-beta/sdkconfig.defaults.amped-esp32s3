@@ -1,0 +1,31 @@
+# amped-esp32s3: board settings for the beta channel.
+# Only what is specific to this board; everything else follows upstream's sdkconfig.defaults*.
+CONFIG_IDF_TARGET="esp32s3"
+
+# Snapclient
+CONFIG_SNAPCLIENT_BOARD_NAME="amped-esp32s3"
+CONFIG_SNAPCLIENT_NAME="amped-esp32s3"
+
+# Audio board
+CONFIG_AUDIO_BOARD_CUSTOM=y
+
+# DAC
+CONFIG_DAC_PCM5102A=y
+
+# DAC I2C
+CONFIG_DAC_I2C_ADDR=0x20
+CONFIG_DAC_I2C_SCL=22
+CONFIG_DAC_I2C_SDA=21
+
+# I2S
+CONFIG_MASTER_I2S_BCK_PIN=14
+CONFIG_MASTER_I2S_DATAOUT_PIN=16
+CONFIG_MASTER_I2S_LRCK_PIN=15
+CONFIG_MASTER_I2S_MCLK_PIN=0
+
+# DAC control pins
+CONFIG_PCM5102A_MUTE_PIN=17
+
+# DSP
+CONFIG_SNAPCLIENT_USE_SOFT_VOL=y
+CONFIG_USE_DSP_PROCESSOR=y

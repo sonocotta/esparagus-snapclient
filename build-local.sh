@@ -14,11 +14,10 @@
 #   stable -> snapclient/         (upstream master)
 #   beta   -> snapclient-develop/ (upstream develop)
 #
-# Both channels share the sdkconfigs in configs/.
+# stable uses the full sdkconfigs in configs/; beta uses upstream's own defaults
+# plus the board files in configs-beta/.
 
 set -e  # Exit on error
-
-IDF_IMAGE="espressif/idf:v5.5.1"
 
 # Get the script directory (project root)
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -35,7 +34,7 @@ else
             stable) CHANNELS+=(stable) ;;
             beta)   CHANNELS+=(beta) ;;
             -h|--help)
-                sed -n '3,18p' "$0" | sed 's/^# \{0,1\}//'
+                sed -n '3,19p' "$0" | sed 's/^# \{0,1\}//'
                 exit 0
                 ;;
             *)
@@ -68,11 +67,13 @@ mkdir -p docs/artifacts/binaries
 for channel in "${CHANNELS[@]}"; do
     if [ "$channel" = "beta" ]; then
         src_dir="snapclient-develop"
+        IDF_IMAGE="espressif/idf:v5.5.5"  # the version upstream develop is built with
         # beta artifacts carry a -beta marker so they never collide with stable
         slug_suffix="-beta"
         tpl_suffix="-beta"
     else
         src_dir="snapclient"
+        IDF_IMAGE="espressif/idf:v5.5.1"
         slug_suffix=""
         tpl_suffix=""
     fi
@@ -94,6 +95,7 @@ for channel in "${CHANNELS[@]}"; do
     docker run --rm \
         -v "$SCRIPT_DIR/$src_dir:/project" \
         -v "$SCRIPT_DIR/configs:/project/configs" \
+        -v "$SCRIPT_DIR/configs-beta:/project/configs-beta" \
         -v "$SCRIPT_DIR/docs/artifacts:/project/artifacts" \
         -w /project \
         "$IDF_IMAGE" \
@@ -119,11 +121,15 @@ for channel in "${CHANNELS[@]}"; do
                 # Use separate build directory for each config
                 build_dir=\"build-$channel-\$config\"
 
-                # Copy config
-                cp \$config_file sdkconfig
-
                 # Build with custom build directory
-                idf.py -B \$build_dir build
+                if [ \"$channel\" = beta ]; then
+                    rm -f sdkconfig
+                    layers=\$(bash configs-beta/layers.sh \"\$config\")
+                    idf.py -B \$build_dir -D SDKCONFIG_DEFAULTS=\"\$layers\" build
+                else
+                    cp \$config_file sdkconfig
+                    idf.py -B \$build_dir build
+                fi
 
                 # Copy binaries to artifacts (same four parts the manifests reference)
                 prefix=\"artifacts/binaries/\$config-snapclient$slug_suffix-$datestring\"

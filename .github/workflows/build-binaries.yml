@@ -36,7 +36,7 @@ jobs:
       run: echo "datestring=$(date '+%Y-%m-%d')" >> $GITHUB_OUTPUT
 
     # Board list is derived from configs/ so a new sdkconfig is picked up
-    # without touching this workflow.
+    # without touching this workflow. Each board also needs a file in configs-beta/.
     - name: Generate config matrix
       id: configs
       run: |
@@ -59,7 +59,9 @@ jobs:
     needs: prepare
     runs-on: ubuntu-latest
     container:
-      image: espressif/idf:v5.5.1
+      # beta follows upstream develop, which is built with IDF v5.5.5 (v5.5.1 has a
+      # Wi-Fi driver bug that delays its time sync); stable stays on v5.5.1.
+      image: espressif/idf:${{ matrix.channel == 'beta' && 'v5.5.5' || 'v5.5.1' }}
     strategy:
       fail-fast: false
       matrix:
@@ -76,7 +78,6 @@ jobs:
       run: |
         . $IDF_PATH/export.sh
 
-        # Both channels share one set of sdkconfigs; only the source tree differs.
         if [ "${{ matrix.channel }}" = "beta" ]; then
           SRC_DIR=snapclient-develop
         else
@@ -87,9 +88,16 @@ jobs:
         cd "$SRC_DIR"
         echo "snapclient revision: $(git rev-parse HEAD)"
 
-        cp ../configs/sdkconfig.${{ matrix.config }} sdkconfig
-
-        idf.py build
+        # stable: a full sdkconfig. beta: upstream's own defaults plus a small board
+        # file, so new upstream defaults apply as soon as the submodule is bumped.
+        if [ "${{ matrix.channel }}" = "beta" ]; then
+          LAYERS=$(bash ../configs-beta/layers.sh "${{ matrix.config }}")
+          echo "sdkconfig defaults: $LAYERS"
+          idf.py -D SDKCONFIG_DEFAULTS="$LAYERS" build
+        else
+          cp ../configs/sdkconfig.${{ matrix.config }} sdkconfig
+          idf.py build
+        fi
 
         # Prepare artifact directory
         mkdir -p artifacts

@@ -17,7 +17,8 @@ A synchronous multiroom audio streaming client for [Snapcast](https://github.com
 ├── snapclient/          # Upstream firmware, master branch  -> stable channel
 ├── snapclient-develop/  # Upstream firmware, develop branch -> beta channel
 ├── installer/           # Web-based firmware installer
-├── configs/             # Pre-built configurations for different boards (shared by both channels)
+├── configs/             # Stable channel: full sdkconfig per board
+├── configs-beta/        # Beta channel: board settings on top of upstream's defaults
 ├── configs-test/        # Test configurations
 ├── docs/                # Documentation and web installer interface
 │   └── artifacts/       # Pre-built firmware binaries and manifests
@@ -33,8 +34,11 @@ Every board is built twice, from two checkouts of the same upstream repository:
 | Stable | `snapclient/` | `master` | `artifacts/manifest-<board>-latest.json` |
 | Beta | `snapclient-develop/` | `develop` | `artifacts/manifest-<board>-beta-latest.json` |
 
-Both channels share the same `configs/` sdkconfigs, so a board behaves the same way on
-either channel apart from the upstream code itself. The installer shows a Stable/Beta
+The channels are configured separately. Stable uses a full, fixed sdkconfig per board from
+`configs/`. Beta uses upstream's own `sdkconfig.defaults*` files plus a small file per board
+in `configs-beta/` that holds only what is specific to the board (pins, DAC, Ethernet, DSP),
+so new upstream defaults apply as soon as the submodule is bumped. A new board needs a file
+in both folders, and a pin change has to be made in both. The installer shows a Stable/Beta
 switch on each board card.
 
 To move a channel to newer upstream code, bump the submodule it tracks:
@@ -112,7 +116,7 @@ built from.
 
 #### Prerequisites
 
-- Docker (recommended) or ESP-IDF v5.5.1
+- Docker (recommended) or ESP-IDF v5.5.1 (stable) / v5.5.5 (beta)
 - Git with submodules support
 
 #### Build Steps
@@ -139,13 +143,21 @@ built from.
 3. **Build single configuration**:
 
    ```bash
-   # Using Docker (stable; use ./snapclient-develop for the beta channel)
+   # Stable, using Docker
    docker run --rm -v ./snapclient:/project -v ./configs:/project/configs -w /project espressif/idf:v5.5.1 /bin/bash -c '. /opt/esp/idf/export.sh && cp configs/sdkconfig.your-device sdkconfig && idf.py build'
    
-   # Or with local ESP-IDF
-   cd snapclient            # or snapclient-develop for beta
+   # Stable, with local ESP-IDF v5.5.1
+   cd snapclient
    cp ../configs/sdkconfig.your-device sdkconfig
    idf.py build flash monitor
+
+   # Beta, using Docker
+   docker run --rm -v ./snapclient-develop:/project -v ./configs-beta:/project/configs-beta -w /project espressif/idf:v5.5.5 /bin/bash -c '. /opt/esp/idf/export.sh && rm -f sdkconfig && idf.py -D SDKCONFIG_DEFAULTS="$(bash configs-beta/layers.sh your-device)" build'
+
+   # Beta, with local ESP-IDF v5.5.5
+   cd snapclient-develop
+   rm -f sdkconfig          # an existing sdkconfig would override the defaults
+   idf.py -D SDKCONFIG_DEFAULTS="$(../configs-beta/layers.sh your-device)" build flash monitor
    ```
 
 ## Configuration
@@ -248,7 +260,7 @@ The devices can be integrated with Home Assistant / Music Assistant using:
 1. **WiFi Connection Problems**: Use Improv WiFi for easier setup
 2. **Audio Dropouts**: Check network stability and buffer settings
 3. **Sync Issues**: Ensure all devices have stable network connections
-4. **Build Errors**: Verify ESP-IDF version (v5.5.1) and submodules
+4. **Build Errors**: Verify ESP-IDF version (v5.5.1 for stable, v5.5.5 for beta) and submodules
 
 ### Debug Features
 
