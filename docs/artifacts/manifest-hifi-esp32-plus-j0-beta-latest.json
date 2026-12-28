@@ -1,6 +1,6 @@
 {
     "name": "snapclient (beta) on the hifi-esp32-plus-j0",
-    "version": "2026-12-10",
+    "version": "2026-12-28",
     "home_assistant_domain": "media_player",
     "funding_url": "https://esphome.io/guides/supporters.html",
     "new_install_prompt_erase": true,
@@ -10,23 +10,23 @@
             "chipFamily": "ESP32",
             "parts": [
                 {
-                    "path": "binaries/hifi-esp32-plus-j0-snapclient-beta-2026-12-10-bootloader.bin",
+                    "path": "binaries/hifi-esp32-plus-j0-snapclient-beta-2026-12-28-bootloader.bin",
                     "offset": 4096
                 },
                 {
-                    "path": "binaries/hifi-esp32-plus-j0-snapclient-beta-2026-12-10-partition-table.bin",
+                    "path": "binaries/hifi-esp32-plus-j0-snapclient-beta-2026-12-28-partition-table.bin",
                     "offset": 32768
                 },
                 {
-                    "path": "binaries/hifi-esp32-plus-j0-snapclient-beta-2026-12-10-ota_data_initial.bin",
+                    "path": "binaries/hifi-esp32-plus-j0-snapclient-beta-2026-12-28-ota_data_initial.bin",
                     "offset": 69632
                 },
                 {
-                    "path": "binaries/hifi-esp32-plus-j0-snapclient-beta-2026-12-10-snapclient.bin",
+                    "path": "binaries/hifi-esp32-plus-j0-snapclient-beta-2026-12-28-snapclient.bin",
                     "offset": 131072
                 }
             ]
         }
     ],
-    "manifest_name": "manifest-hifi-esp32-plus-j0-beta-2026-12-10.json"
+    "manifest_name": "manifest-hifi-esp32-plus-j0-beta-2026-12-28.json"
 }
