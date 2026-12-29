@@ -96,20 +96,19 @@ built from.
    esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash \
      0x1000 your-device-bootloader.bin \
      0x8000 your-device-partition-table.bin \
-     0xd000 your-device-ota_data_initial.bin \
-     0x10000 your-device-snapclient.bin \
-     0x370000 your-device-storage.bin
+     0x1d000 your-device-ota_data_initial.bin \
+     0x20000 your-device-snapclient.bin
    ```
 
-   For example, for HiFi-ESP32:
+   For ESP32-S3 boards use `--chip esp32s3` and write the bootloader to `0x0` instead of
+   `0x1000`; the other addresses are the same. For example, for HiFi-ESP32:
 
    ```bash
    esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash \
-     0x1000 hifi-esp32-snapclient-2025-11-14-bootloader.bin \
-     0x8000 hifi-esp32-snapclient-2025-11-14-partition-table.bin \
-     0xd000 hifi-esp32-snapclient-2025-11-14-ota_data_initial.bin \
-     0x10000 hifi-esp32-snapclient-2025-11-14-snapclient.bin \
-     0x370000 hifi-esp32-snapclient-2025-11-14-storage.bin
+     0x1000 hifi-esp32-snapclient-2026-12-28-bootloader.bin \
+     0x8000 hifi-esp32-snapclient-2026-12-28-partition-table.bin \
+     0x1d000 hifi-esp32-snapclient-2026-12-28-ota_data_initial.bin \
+     0x20000 hifi-esp32-snapclient-2026-12-28-snapclient.bin
    ```
 
 ### Option 3: Build from Source

@@ -19,7 +19,7 @@
                 },
                 {
                     "path": "binaries/lyra-t-mini-snapclient-beta-latest-ota_data_initial.bin",
-                    "offset": 69632
+                    "offset": 118784
                 },
                 {
                     "path": "binaries/lyra-t-mini-snapclient-beta-latest-snapclient.bin",

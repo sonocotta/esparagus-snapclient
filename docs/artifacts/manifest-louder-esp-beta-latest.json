@@ -19,7 +19,7 @@
                 },
                 {
                     "path": "binaries/louder-esp-snapclient-beta-2026-12-28-ota_data_initial.bin",
-                    "offset": 69632
+                    "offset": 118784
                 },
                 {
                     "path": "binaries/louder-esp-snapclient-beta-2026-12-28-snapclient.bin",

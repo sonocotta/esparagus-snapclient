@@ -19,7 +19,7 @@
                 },
                 {
                     "path": "binaries/hifi-esp32-plus-j1-snapclient-2026-12-28-ota_data_initial.bin",
-                    "offset": 69632
+                    "offset": 118784
                 },
                 {
                     "path": "binaries/hifi-esp32-plus-j1-snapclient-2026-12-28-snapclient.bin",
