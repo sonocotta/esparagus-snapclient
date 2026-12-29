@@ -1,0 +1,20 @@
+# esp-ai-thinker: board settings for the beta channel.
+# Only what is specific to this board; everything else follows upstream's sdkconfig.defaults*.
+CONFIG_IDF_TARGET="esp32"
+
+# PSRAM at 80 MHz as on the stable channel (IDF defaults to 40 MHz on the ESP32)
+CONFIG_SPIRAM_SPEED_80M=y
+
+# Snapclient
+CONFIG_SNAPCLIENT_BOARD_NAME="esp-ai-thinker"
+CONFIG_SNAPCLIENT_NAME="ESP32-AI-Thinker"
+
+# Audio board
+CONFIG_ESP_AI_THINKER_ES8388_BOARD=y
+
+# DSP
+CONFIG_USE_DSP_PROCESSOR=y
+
+# As in upstream's own file for this board
+CONFIG_SNAPCLIENT_BUTTONS=y
+CONFIG_ESP_WIFI_EXTRA_IRAM_OPT=n

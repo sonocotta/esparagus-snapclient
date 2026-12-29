@@ -19,7 +19,7 @@
                 },
                 {
                     "path": "binaries/amped-esp32-snapclient-latest-ota_data_initial.bin",
-                    "offset": 69632
+                    "offset": 118784
                 },
                 {
                     "path": "binaries/amped-esp32-snapclient-latest-snapclient.bin",

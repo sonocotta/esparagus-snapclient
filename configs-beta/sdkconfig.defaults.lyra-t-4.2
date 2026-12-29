@@ -1,0 +1,17 @@
+# lyra-t-4.2: board settings for the beta channel.
+# Only what is specific to this board; everything else follows upstream's sdkconfig.defaults*.
+CONFIG_IDF_TARGET="esp32"
+
+# PSRAM at 80 MHz as on the stable channel (IDF defaults to 40 MHz on the ESP32)
+CONFIG_SPIRAM_SPEED_80M=y
+
+# Snapclient
+CONFIG_SNAPCLIENT_BOARD_NAME="lyra-t-4.2"
+CONFIG_SNAPCLIENT_NAME="ESP32-LyraT"
+
+# Audio board
+CONFIG_ESP_LYRAT_V4_2_BOARD=y
+
+# As in upstream's own file for this board
+CONFIG_SNAPCLIENT_BUTTONS=y
+CONFIG_USE_DSP_PROCESSOR=y
