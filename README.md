@@ -51,6 +51,19 @@ git submodule update --remote snapclient-develop  # beta   -> latest develop
 `docs/artifacts/revisions.json` records which upstream commit each channel was last
 built from.
 
+### Ethernet (W5500)
+
+Ethernet is built into the beta firmware for every board with a W5500 on board or a header for
+the optional module. There is no separate Ethernet image:
+
+- With a cable connected, Ethernet takes over from Wi-Fi. If music is playing, the switch waits
+  until playback stops.
+- When the cable is unplugged, the board goes back to Wi-Fi. You may need to press play again.
+- If no W5500 is found at startup, the firmware turns Ethernet off, saves that and uses Wi-Fi.
+  After fitting a module, turn Ethernet back on in the web UI (general settings) and restart.
+
+On stable, Ethernet is only built in for boards that have it as standard.
+
 ## Supported Hardware
 
 ### Sonocotta Esparagus Series
