@@ -1,6 +1,6 @@
 {
     "name": "snapclient (beta) on the loud-esp32",
-    "version": "2026-12-28",
+    "version": "2026-12-30",
     "home_assistant_domain": "media_player",
     "funding_url": "https://esphome.io/guides/supporters.html",
     "new_install_prompt_erase": true,
@@ -10,23 +10,23 @@
             "chipFamily": "ESP32",
             "parts": [
                 {
-                    "path": "binaries/loud-esp32-snapclient-beta-2026-12-28-bootloader.bin",
+                    "path": "binaries/loud-esp32-snapclient-beta-2026-12-30-bootloader.bin",
                     "offset": 4096
                 },
                 {
-                    "path": "binaries/loud-esp32-snapclient-beta-2026-12-28-partition-table.bin",
+                    "path": "binaries/loud-esp32-snapclient-beta-2026-12-30-partition-table.bin",
                     "offset": 32768
                 },
                 {
-                    "path": "binaries/loud-esp32-snapclient-beta-2026-12-28-ota_data_initial.bin",
+                    "path": "binaries/loud-esp32-snapclient-beta-2026-12-30-ota_data_initial.bin",
                     "offset": 118784
                 },
                 {
-                    "path": "binaries/loud-esp32-snapclient-beta-2026-12-28-snapclient.bin",
+                    "path": "binaries/loud-esp32-snapclient-beta-2026-12-30-snapclient.bin",
                     "offset": 131072
                 }
             ]
         }
     ],
-    "manifest_name": "manifest-loud-esp32-beta-2026-12-28.json"
+    "manifest_name": "manifest-loud-esp32-beta-2026-12-30.json"
 }
